@@ -1,100 +1,17 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#082d68">
-  <title>Undangan Khitanan Ujang Naufal Maulana</title>
-  <meta name="description" content="Undangan khitanan Ujang Naufal Maulana, Minggu 6 Desember 2026.">
-  <style>
-    :root { --navy:#082d68; --gold:#e8b84e; --cream:#fff8e8; }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; min-height:100vh; color:#17233b;
-      font-family: Georgia, "Times New Roman", serif;
-      background: radial-gradient(circle at top, #e8f7ff, #b7dcf5 55%, #edf5fb);
-    }
-    .wrap { width:min(960px, 100%); margin:auto; padding:22px 16px 40px; }
-    .hero {
-      text-align:center; color:white; padding:34px 18px 28px; border-radius:22px 22px 0 0;
-      background:linear-gradient(135deg,#061e4e,#0d4b91 58%,#082d68);
-      border:3px solid var(--gold); border-bottom:0; box-shadow:0 12px 30px #092b5630;
-    }
-    .eyebrow { letter-spacing:.18em; text-transform:uppercase; color:#ffdf8a; font:600 12px Arial,sans-serif; }
-    h1 { margin:10px 0 4px; font-size:clamp(30px,7vw,54px); color:#ffe4a0; text-shadow:0 3px 0 #7d4a00; }
-    .hero p { margin:8px 0 0; font-size:clamp(15px,3vw,19px); }
-    .card {
-      background:var(--cream); border:3px solid var(--gold); border-top:0;
-      border-radius:0 0 22px 22px; padding:22px; box-shadow:0 12px 30px #092b5630;
-    }
-    .greeting { text-align:center; font-size:19px; line-height:1.55; margin:0 auto 18px; max-width:720px; }
-    .poster { display:block; width:100%; height:auto; border:2px solid #d6ad50; border-radius:12px; box-shadow:0 8px 22px #1a31501c; }
-    .details { margin:24px auto 12px; max-width:720px; padding:20px; border:2px solid var(--gold); border-radius:16px; background:#fffdf6; }
-    .details h2 { text-align:center; color:var(--navy); margin:0 0 14px; font-size:25px; }
-    .detail-row { display:grid; grid-template-columns:110px 1fr; gap:8px; padding:7px 0; border-bottom:1px solid #ead9ae; line-height:1.45; }
-    .detail-row:last-child { border-bottom:0; }
-    .label { font-weight:bold; color:#18396c; }
-    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:22px 0 8px; }
-    .btn { display:inline-block; text-decoration:none; border-radius:999px; padding:13px 20px; font:700 15px Arial,sans-serif; }
-    .primary { background:var(--navy); color:white; border:2px solid var(--gold); }
-    .secondary { background:#fff; color:var(--navy); border:2px solid var(--navy); }
-    .closing { text-align:center; margin:24px 0 4px; line-height:1.6; }
-    .family { font-weight:bold; color:var(--navy); }
-    footer { text-align:center; color:#53647c; font:12px Arial,sans-serif; padding:18px 8px 0; }
-    @media (max-width:560px) {
-      .wrap { padding:10px 9px 26px; }
-      .card { padding:13px; }
-      .detail-row { grid-template-columns:85px 1fr; font-size:14px; }
-      .details { padding:14px; }
-      .greeting { font-size:16px; }
-      .btn { width:100%; text-align:center; }
-    }
-  </style>
-</head>
-<body>
-  <main class="wrap">
-    <header class="hero">
-      <div class="eyebrow">Dengan penuh rasa syukur</div>
-      <h1>Undangan Khitanan</h1>
-      <p>Ujang Naufal Maulana</p>
-    </header>
+# Undangan Khitanan Ujang Naufal Maulana
 
-    <section class="card">
-      <p class="greeting">
-        Assalamu’alaikum Wr. Wb.<br>
-        Dengan penuh rasa syukur dan bahagia, kami mengundang
-        Bapak/Ibu/Saudara/i untuk hadir dalam acara khitanan putra kami.
-      </p>
+Template website undangan digital statis untuk GitHub Pages.
 
-      <img class="poster" src="assets/undangan-ujang-naufal.png"
-           alt="Desain undangan khitanan Ujang Naufal Maulana">
+## Upload ke GitHub
+1. Ekstrak ZIP.
+2. Unggah `index.html` dan folder `assets` ke root repository GitHub.
+3. Buka **Settings → Pages**.
+4. Pada **Build and deployment**, pilih **Deploy from a branch**, branch `main`, folder `/(root)`, lalu **Save**.
 
-      <section class="details" aria-label="Informasi acara">
-        <h2>Informasi Acara</h2>
-        <div class="detail-row"><div class="label">Hari</div><div>Minggu</div></div>
-        <div class="detail-row"><div class="label">Tanggal</div><div>06 Desember 2026<br>25 Jumadil Akhir 1448 H</div></div>
-        <div class="detail-row"><div class="label">Tempat</div><div>Dusun Sukajaya RT. 003/RW. 003, Desa Pusakajaya Utara, Kecamatan Cilebar, Kabupaten Karawang</div></div>
-      </section>
+## Fitur
+- Informasi acara Minggu, 6 Desember 2026, pukul 09.00–selesai.
+- Tombol Google Maps.
+- Konfirmasi kehadiran dan komentar yang dikirim melalui WhatsApp.
+- Informasi rekening BNI dan tombol salin nomor rekening.
 
-      <div class="actions">
-        <a class="btn primary" target="_blank" rel="noopener"
-           href="https://www.google.com/maps/search/?api=1&query=Dusun+Sukajaya+RT+003+RW+003+Desa+Pusakajaya+Utara+Cilebar+Karawang">Buka Lokasi Google Maps</a>
-        <a class="btn secondary" id="shareBtn" href="#">Bagikan via WhatsApp</a>
-      </div>
-
-      <div class="closing">
-        Tiada kesan yang paling indah tanpa kehadiran teman-teman semua.<br>
-        Wassalamu’alaikum Wr. Wb.<br><br>
-        Hormat kami,<br>
-        <span class="family">Bpk. Imam Maulana, S.T, S.Pd.I<br>Ibu Robiatul Adawiyah</span>
-      </div>
-    </section>
-    <footer>Terima kasih atas doa dan kehadirannya.</footer>
-  </main>
-  <script>
-    const message = "Assalamu’alaikum Wr. Wb. Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara khitanan Ujang Naufal Maulana pada Minggu, 06 Desember 2026. Lokasi: Dusun Sukajaya RT. 003/RW. 003, Desa Pusakajaya Utara, Kecamatan Cilebar, Kabupaten Karawang. Terima kasih.";
-    document.getElementById("shareBtn").href =
-      "https://wa.me/?text=" + encodeURIComponent(message + " " + window.location.href);
-  </script>
-</body>
-</html>
+Catatan: formulir RSVP mengirim pesan ke WhatsApp keluarga, bukan menyimpan data komentar di website.
