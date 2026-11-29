@@ -1,157 +1,100 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f5efe6">
-<title>Undangan Khitanan Naufal Maulana</title>
-<style>
-:root{--cream:#f5efe6;--paper:#fffdf9;--ink:#493b30;--muted:#89796b;--gold:#b18a5a;--line:#e8ddcf}
-*{box-sizing:border-box} html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
-button,a{font:inherit}
-.cover{min-height:100svh;display:grid;place-items:center;padding:28px 18px;background:radial-gradient(ellipse at top,#fffaf2 0,#f5efe6 62%,#eee3d5 100%)}
-.frame{width:min(100%,520px);min-height:650px;border:1px solid #d8c5ad;padding:12px;position:relative}
-.frame:before{content:"";position:absolute;inset:7px;border:1px solid #e5d7c6;pointer-events:none}
-.cover-inner{position:relative;z-index:1;min-height:624px;background:rgba(255,253,249,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:42px 24px}
-.eyebrow{font:11px Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
-.rule{width:64px;height:1px;background:var(--gold);margin:22px auto}
-h1{font-size:clamp(38px,10vw,58px);font-weight:400;line-height:1.05;margin:12px 0;color:#584535}
-.subtitle{font:13px Arial,sans-serif;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-.date-big{font-size:20px;margin:8px 0}
-.open-btn,.rsvp,.map-btn{display:inline-block;border:1px solid var(--gold);background:var(--ink);color:#fffaf2;text-decoration:none;padding:13px 25px;border-radius:2px;font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.open-btn{margin-top:24px}
-main{max-width:760px;margin:auto;padding:28px 16px 60px}
-.section{background:var(--paper);border:1px solid var(--line);padding:34px 24px;margin:16px 0;text-align:center;box-shadow:0 8px 28px rgba(80,60,40,.04)}
-.kicker{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:var(--gold)}
-h2{font-weight:400;font-size:30px;margin:12px 0 18px}
-p{font-size:16px;line-height:1.75;color:#6d5c4d}
-.name{font-size:36px;color:#584535;margin:8px 0}
-.details{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
-.detail{padding:17px 10px;border:1px solid var(--line)}
-.detail b{display:block;font:10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:9px}
-.detail span{font-size:17px;line-height:1.4}
-.address{font-size:15px}
-.countdown{display:flex;justify-content:center;gap:10px;margin:20px 0}
-.countdown div{min-width:64px;padding:12px 6px;border:1px solid var(--line)}
-.countdown strong{display:block;font-size:25px;font-weight:400}
-.countdown small{font:9px Arial,sans-serif;letter-spacing:.12em;color:var(--muted)}
-.note{font-size:14px;color:var(--muted)}
-.footer{font-size:13px;color:var(--muted);text-align:center;padding:24px}
-.rsvp-form{max-width:460px;margin:22px auto 0;text-align:left}
-.rsvp-form label{display:block;font:11px Arial,sans-serif;letter-spacing:.08em;color:var(--muted);margin:13px 0 6px}
-.rsvp-form input,.rsvp-form select,.rsvp-form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:3px;background:#fffdfa;color:var(--ink);font:14px Arial,sans-serif}
-.rsvp-form textarea{min-height:95px;resize:vertical}
-.rsvp-form .rsvp{width:100%;margin-top:16px}
-.bank-card{max-width:460px;margin:20px auto 0;padding:22px;border:1px solid var(--line);background:#fffdfa;text-align:left}
-.bank-name{font:12px Arial,sans-serif;letter-spacing:.18em;color:var(--gold)}
-.account-number{font:26px Arial,sans-serif;letter-spacing:.06em;margin:12px 0;color:var(--ink);word-break:break-all}
-.account-owner{font:14px Arial,sans-serif;color:var(--muted)}
-.copy-btn{display:block;width:100%;margin-top:16px;padding:12px;border:1px solid var(--gold);background:var(--ink);color:#fffaf2;font:12px Arial,sans-serif;letter-spacing:.1em;cursor:pointer}
-
-.music{position:fixed;right:14px;bottom:14px;z-index:5;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:11px 14px;border-radius:30px;font:12px Arial,sans-serif;box-shadow:0 4px 18px #493b3020}
-.photo-placeholder{width:190px;height:245px;border:1px solid #d8c5ad;border-radius:8px;display:block;overflow:hidden;margin:18px auto;background:#f8f2e9;box-shadow:0 8px 22px rgba(80,60,40,.10)}
-.photo-placeholder img{width:100%;height:100%;object-fit:cover;border-radius:50%}
-.hidden{display:none}
-@media(max-width:480px){.details{grid-template-columns:1fr}.section{padding:29px 18px}.frame{min-height:610px}.cover-inner{min-height:584px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#082d68">
+  <title>Undangan Khitanan Ujang Naufal Maulana</title>
+  <meta name="description" content="Undangan khitanan Ujang Naufal Maulana, Minggu 6 Desember 2026.">
+  <style>
+    :root { --navy:#082d68; --gold:#e8b84e; --cream:#fff8e8; }
+    * { box-sizing:border-box; }
+    body {
+      margin:0; min-height:100vh; color:#17233b;
+      font-family: Georgia, "Times New Roman", serif;
+      background: radial-gradient(circle at top, #e8f7ff, #b7dcf5 55%, #edf5fb);
+    }
+    .wrap { width:min(960px, 100%); margin:auto; padding:22px 16px 40px; }
+    .hero {
+      text-align:center; color:white; padding:34px 18px 28px; border-radius:22px 22px 0 0;
+      background:linear-gradient(135deg,#061e4e,#0d4b91 58%,#082d68);
+      border:3px solid var(--gold); border-bottom:0; box-shadow:0 12px 30px #092b5630;
+    }
+    .eyebrow { letter-spacing:.18em; text-transform:uppercase; color:#ffdf8a; font:600 12px Arial,sans-serif; }
+    h1 { margin:10px 0 4px; font-size:clamp(30px,7vw,54px); color:#ffe4a0; text-shadow:0 3px 0 #7d4a00; }
+    .hero p { margin:8px 0 0; font-size:clamp(15px,3vw,19px); }
+    .card {
+      background:var(--cream); border:3px solid var(--gold); border-top:0;
+      border-radius:0 0 22px 22px; padding:22px; box-shadow:0 12px 30px #092b5630;
+    }
+    .greeting { text-align:center; font-size:19px; line-height:1.55; margin:0 auto 18px; max-width:720px; }
+    .poster { display:block; width:100%; height:auto; border:2px solid #d6ad50; border-radius:12px; box-shadow:0 8px 22px #1a31501c; }
+    .details { margin:24px auto 12px; max-width:720px; padding:20px; border:2px solid var(--gold); border-radius:16px; background:#fffdf6; }
+    .details h2 { text-align:center; color:var(--navy); margin:0 0 14px; font-size:25px; }
+    .detail-row { display:grid; grid-template-columns:110px 1fr; gap:8px; padding:7px 0; border-bottom:1px solid #ead9ae; line-height:1.45; }
+    .detail-row:last-child { border-bottom:0; }
+    .label { font-weight:bold; color:#18396c; }
+    .actions { display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin:22px 0 8px; }
+    .btn { display:inline-block; text-decoration:none; border-radius:999px; padding:13px 20px; font:700 15px Arial,sans-serif; }
+    .primary { background:var(--navy); color:white; border:2px solid var(--gold); }
+    .secondary { background:#fff; color:var(--navy); border:2px solid var(--navy); }
+    .closing { text-align:center; margin:24px 0 4px; line-height:1.6; }
+    .family { font-weight:bold; color:var(--navy); }
+    footer { text-align:center; color:#53647c; font:12px Arial,sans-serif; padding:18px 8px 0; }
+    @media (max-width:560px) {
+      .wrap { padding:10px 9px 26px; }
+      .card { padding:13px; }
+      .detail-row { grid-template-columns:85px 1fr; font-size:14px; }
+      .details { padding:14px; }
+      .greeting { font-size:16px; }
+      .btn { width:100%; text-align:center; }
+    }
+  </style>
 </head>
 <body>
-<section class="cover" id="cover">
- <div class="frame"><div class="cover-inner">
-  <div class="eyebrow">Undangan Khitanan</div><div class="rule"></div>
-  <div class="subtitle">Dengan penuh kebahagiaan</div>
-  <h1>Naufal<br>Maulana</h1>
-  <div class="rule"></div>
-  <div class="date-big">Minggu, 6 Desember 2026</div>
-  <p class="note">Kami mengundang keluarga dan sahabat untuk hadir berbagi kebahagiaan bersama.</p>
-  <button class="open-btn" onclick="document.getElementById('invitation').scrollIntoView({behavior:'smooth'});">Buka Undangan</button>
- </div></div>
-</section>
-<main id="invitation">
- <section class="section">
-  <div class="kicker">Sebuah Hari Bahagia</div>
-  <h2>Merayakan Bersama</h2>
-  <div class="photo-placeholder" id="photoSlot"><img src="foto-naufal.jpg" alt="Foto Naufal Maulana" style="width:100%;height:100%;object-fit:cover;object-position:center 25%"></div>
-  <div class="name">Naufal Maulana</div>
-  <p>Dengan segala kerendahan hati, kami mengundang Bapak/Ibu, saudara, serta teman-teman untuk hadir dalam acara khitanan putra kami. Kehadiran dan doa baik Anda akan menjadi kebahagiaan bagi keluarga kami.</p>
- </section>
- <section class="section">
-  <div class="kicker">Catat Tanggalnya</div><h2>Waktu & Tempat</h2>
-  <div class="details">
-   <div class="detail"><b>Hari & Tanggal</b><span>Minggu<br>6 Desember 2026</span></div>
-   <div class="detail"><b>Waktu</b><span>09.00 WIB<br>Sampai selesai</span></div>
-  </div>
-  <div class="rule"></div>
-  <div class="kicker">Lokasi Acara</div>
-  <p class="address">Dusun Sukajaya, RT 003 / RW 003,<br>Desa Pusakajaya Utara,<br>Kecamatan Cilebar,<br>Kabupaten Karawang, Jawa Barat</p>
-  <a class="map-btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/BzZRxc4vokGV2P7LA">Buka Google Maps</a>
- </section>
- <section class="section">
-  <div class="kicker">Menuju Hari Bahagia</div><h2>Hitung Mundur</h2>
-  <div class="countdown" id="countdown">
-   <div><strong id="days">--</strong><small>HARI</small></div>
-   <div><strong id="hours">--</strong><small>JAM</small></div>
-   <div><strong id="minutes">--</strong><small>MENIT</small></div>
-   <div><strong id="seconds">--</strong><small>DETIK</small></div>
-  </div>
-  <p class="note" id="countdownNote">Sampai bertemu di hari bahagia.</p>
- </section>
- <section class="section">
-  <div class="kicker">Konfirmasi Kehadiran</div><h2>Tinggalkan Konfirmasi & Pesan</h2>
-  <p>Silakan isi nama, status kehadiran, dan pesan untuk keluarga Naufal. Konfirmasi akan dikirim melalui WhatsApp.</p>
-  <form class="rsvp-form" id="rsvpForm">
-   <label for="guestName">Nama</label>
-   <input id="guestName" name="guestName" required placeholder="Nama Anda">
-   <label for="attendance">Konfirmasi kehadiran</label>
-   <select id="attendance" name="attendance"><option>Hadir</option><option>Belum dapat memastikan</option><option>Berhalangan hadir</option></select>
-   <label for="guestCount">Jumlah tamu</label>
-   <select id="guestCount" name="guestCount"><option>1 orang</option><option selected>2 orang</option><option>3 orang</option><option>4 orang</option><option>5 orang atau lebih</option></select>
-   <label for="guestComment">Komentar / ucapan</label>
-   <textarea id="guestComment" name="guestComment" placeholder="Tuliskan ucapan atau pesan..."></textarea>
-   <button class="rsvp" type="submit">Kirim Konfirmasi via WhatsApp</button>
-  </form>
- </section>
- <section class="section">
-  <div class="kicker">Tanda Kasih</div><h2>Kirim Hadiah</h2>
-  <p>Bagi keluarga dan sahabat yang ingin mengirimkan tanda kasih, dapat melalui rekening berikut.</p>
-  <div class="bank-card">
-   <div class="bank-name">BANK BNI</div>
-   <div class="account-number" id="accountNumber">1761205325</div>
-   <div class="account-owner">a.n. Robiatul Adawiyah</div>
-   <button class="copy-btn" type="button" id="copyAccount">Salin Nomor Rekening</button>
-  </div>
- </section>
- <div class="footer">Dengan hangat,<br><strong>Keluarga Naufal Maulana</strong></div>
-</main>
-<button class="music" id="musicBtn" type="button" aria-label="Putar musik">♫ Musik: Mati</button>
-<audio id="bgMusic" loop preload="none"><source src="music.mp3" type="audio/mpeg"></audio>
-<script>
-const eventDate = new Date(2026,11,6,9,0,0);
-const pad = n => String(n).padStart(2,'0');
-function tick(){
- let diff=eventDate.getTime()-Date.now();
- if(diff<=0){['days','hours','minutes','seconds'].forEach(id=>document.getElementById(id).textContent='00');document.getElementById('countdownNote').textContent='Hari bahagia telah tiba. Sampai bertemu!';return;}
- const d=Math.floor(diff/86400000); const h=Math.floor(diff%86400000/3600000); const m=Math.floor(diff%3600000/60000); const s=Math.floor(diff%60000/1000);
- document.getElementById('days').textContent=d;document.getElementById('hours').textContent=pad(h);document.getElementById('minutes').textContent=pad(m);document.getElementById('seconds').textContent=pad(s);
-}
-tick();setInterval(tick,1000);
-const phone='62895619718765';
-document.getElementById('rsvpForm').addEventListener('submit',function(e){
- e.preventDefault();
- const name=document.getElementById('guestName').value.trim();
- const attendance=document.getElementById('attendance').value;
- const count=document.getElementById('guestCount').value;
- const comment=document.getElementById('guestComment').value.trim() || '-';
- const message='Halo, saya ingin konfirmasi acara khitanan Naufal Maulana.\\nNama: '+name+'\\nKehadiran: '+attendance+'\\nJumlah tamu: '+count+'\\nPesan: '+comment;
- window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank');
-});
-document.getElementById('copyAccount').addEventListener('click',async function(){
- const number=document.getElementById('accountNumber').textContent.trim();
- try{await navigator.clipboard.writeText(number);this.textContent='Nomor rekening tersalin';}
- catch(e){window.prompt('Salin nomor rekening berikut:',number);}
-});
-const music=document.getElementById('bgMusic'), btn=document.getElementById('musicBtn');
-btn.addEventListener('click',async()=>{try{if(music.paused){await music.play();btn.textContent='♫ Musik: Nyala';}else{music.pause();btn.textContent='♫ Musik: Mati';}}catch(e){alert('Tambahkan file musik.mp3 ke folder website terlebih dahulu.');}});
-</script>
-</body></html>
+  <main class="wrap">
+    <header class="hero">
+      <div class="eyebrow">Dengan penuh rasa syukur</div>
+      <h1>Undangan Khitanan</h1>
+      <p>Ujang Naufal Maulana</p>
+    </header>
+
+    <section class="card">
+      <p class="greeting">
+        Assalamu’alaikum Wr. Wb.<br>
+        Dengan penuh rasa syukur dan bahagia, kami mengundang
+        Bapak/Ibu/Saudara/i untuk hadir dalam acara khitanan putra kami.
+      </p>
+
+      <img class="poster" src="assets/undangan-ujang-naufal.png"
+           alt="Desain undangan khitanan Ujang Naufal Maulana">
+
+      <section class="details" aria-label="Informasi acara">
+        <h2>Informasi Acara</h2>
+        <div class="detail-row"><div class="label">Hari</div><div>Minggu</div></div>
+        <div class="detail-row"><div class="label">Tanggal</div><div>06 Desember 2026<br>25 Jumadil Akhir 1448 H</div></div>
+        <div class="detail-row"><div class="label">Tempat</div><div>Dusun Sukajaya RT. 003/RW. 003, Desa Pusakajaya Utara, Kecamatan Cilebar, Kabupaten Karawang</div></div>
+      </section>
+
+      <div class="actions">
+        <a class="btn primary" target="_blank" rel="noopener"
+           href="https://www.google.com/maps/search/?api=1&query=Dusun+Sukajaya+RT+003+RW+003+Desa+Pusakajaya+Utara+Cilebar+Karawang">Buka Lokasi Google Maps</a>
+        <a class="btn secondary" id="shareBtn" href="#">Bagikan via WhatsApp</a>
+      </div>
+
+      <div class="closing">
+        Tiada kesan yang paling indah tanpa kehadiran teman-teman semua.<br>
+        Wassalamu’alaikum Wr. Wb.<br><br>
+        Hormat kami,<br>
+        <span class="family">Bpk. Imam Maulana, S.T, S.Pd.I<br>Ibu Robiatul Adawiyah</span>
+      </div>
+    </section>
+    <footer>Terima kasih atas doa dan kehadirannya.</footer>
+  </main>
+  <script>
+    const message = "Assalamu’alaikum Wr. Wb. Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara khitanan Ujang Naufal Maulana pada Minggu, 06 Desember 2026. Lokasi: Dusun Sukajaya RT. 003/RW. 003, Desa Pusakajaya Utara, Kecamatan Cilebar, Kabupaten Karawang. Terima kasih.";
+    document.getElementById("shareBtn").href =
+      "https://wa.me/?text=" + encodeURIComponent(message + " " + window.location.href);
+  </script>
+</body>
+</html>
