@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Syukuran Khitanan - Naufal Maulana</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito untuk kesan ramah anak & ceria -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk efek suara peluit kereta & musik latar ceria -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Canvas Confetti untuk efek meriah saat buka undangan / kirim RSVP -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        thomasBlue: '#0078D7',
+                        thomasDarkBlue: '#004E8C',
+                        thomasLightBlue: '#54B4FF',
+                        thomasRed: '#E31E24',
+                        thomasYellow: '#FFD100',
+                        thomasSky: '#E0F4FF',
+                        thomasGrass: '#38B000'
+                    },
+                    animation: {
+                        'float': 'float 4s ease-in-out infinite',
+                        'float-slow': 'float 7s ease-in-out infinite',
+                        'chug': 'chug 0.6s ease-in-out infinite alternate',
+                        'puff': 'puff 2s ease-out infinite',
+                        'spin-slow': 'spin 8s linear infinite',
+                        'track-move': 'trackMove 1.2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        chug: {
+                            '0%': { transform: 'translateY(0px) rotate(-0.5deg)' },
+                            '100%': { transform: 'translateY(-4px) rotate(0.5deg)' },
+                        },
+                        puff: {
+                            '0%': { transform: 'translate(0, 0) scale(0.5)', opacity: '0.9' },
+                            '100%': { transform: 'translate(-45px, -55px) scale(1.8)', opacity: '0' },
+                        },
+                        trackMove: {
+                            '0%': { backgroundPosition: '0 0' },
+                            '100%': { backgroundPosition: '-48px 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Pattern Rel Kereta Api Kustom */
+        .railroad-track {
+            background-image: repeating-linear-gradient(
+                90deg,
+                #5C4033 0px,
+                #5C4033 14px,
+                transparent 14px,
+                transparent 34px
+            );
+            position: relative;
+        }
+        .railroad-track::before {
+            content: '';
+            position: absolute;
+            top: 4px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(180deg, #D1D5DB, #6B7280);
+            border-radius: 2px;
+        }
+        .railroad-track::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(180deg, #D1D5DB, #6B7280);
+            border-radius: 2px;
+        }
+
+        /* Kartu bergaya komik/kartun ramah anak dengan border tebal */
+        .thomas-card {
+            border: 4px solid #004E8C;
+            box-shadow: 0 10px 0 #004E8C;
+        }
+        .thomas-card-red {
+            border: 4px solid #991B1B;
+            box-shadow: 0 8px 0 #991B1B;
+        }
+        .thomas-btn {
+            transition: all 0.15s ease;
+            box-shadow: 0 5px 0 rgba(0, 0, 0, 0.25);
+        }
+        .thomas-btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-thomasSky font-body text-slate-800 overflow-x-hidden selection:bg-thomasYellow selection:text-thomasDarkBlue">
+
+    <!-- =====================================================================
+         KONFIGURASI DATA UNDANGAN (MUDAH DIEDIT DI SINI!)
+         Ubah nilai di bawah ini untuk menyesuaikan nama, tanggal, lokasi, dll.
+    ====================================================================== -->
+    <script>
+        const INVITATION_CONFIG = {
+            jenisAcara: "Syukuran Khitanan",
+            namaPanggilanAnak: "Naufal",
+            namaLengkapAnak: "Naufal Maulana",
+            namaOrangTua: "Bpk. Imam Maulana, S.T, S.Pd.I & Ibu Rabiatul Adawiyah",
+            tanggalAcaraISO: "2026-12-06T09:00:00", // Format: YYYY-MM-DDTHH:mm:ss untuk Countdown
+            hariTanggalTeks: "Ahad, 06 Desember 2026 / 25 Jumadil Akhir 1448 H",
+            waktuTeks: "Pukul 09.00 WIB - Selesai",
+            namaTempat: "Stasiun Naufal",
+            alamatLengkap: "Dusun Sukajaya RT.003/RW.003, Desa Pusakajaya Utara, Kec. Cilebar, Kab. Karawang",
+            googleMapsUrl: "https://maps.app.goo.gl/saez1Kb18b8fuqzP7",
+            noWhatsAppKonfirmasi: "6281234567890",
+            nomorRekeningHadiah: "BNI - 1761205325 a.n. Robiatul Adawiyah"
+        };
+    </script>
+
+    <!-- =====================================================================
+         1. LAYAR SAMPUL PEMBUKA (COVER MODAL / OVERLAY)
+    ====================================================================== -->
+    <div id="cover-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-between bg-gradient-to-b from-sky-400 via-sky-300 to-emerald-400 p-4 sm:p-6 transition-all duration-700 overflow-y-auto">
+        
+        <!-- Awan Bergerak di Latar Belakang -->
+        <div class="w-full flex justify-between items-start pointer-events-none opacity-90">
+            <svg class="w-24 sm:w-36 text-white animate-float" viewBox="0 0 120 70" fill="currentColor">
+                <path d="M25,55 H95 A20,20 0 0,0 95,15 A25,25 0 0,0 50,10 A20,20 0 0,0 20,25 A15,15 0 0,0 25,55 Z"/>
+            </svg>
+            <svg class="w-28 sm:w-40 text-white animate-float-slow" viewBox="0 0 120 70" fill="currentColor">
+                <path d="M25,55 H95 A20,20 0 0,0 95,15 A25,25 0 0,0 50,10 A20,20 0 0,0 20,25 A15,15 0 0,0 25,55 Z"/>
+            </svg>
+        </div>
+
+        <!-- Konten Utama Sampul -->
+        <div class="max-w-md w-full bg-white/95 backdrop-blur-md rounded-3xl p-6 sm:p-8 text-center thomas-card my-auto relative">
+            <!-- Badge Nomor 1 Kuning -->
+            <div class="mx-auto -mt-12 mb-3 w-16 h-16 rounded-full bg-thomasYellow border-4 border-thomasRed flex items-center justify-center shadow-lg">
+                <span class="font-display font-bold text-3xl text-thomasRed">1</span>
+            </div>
+
+            <!-- Foto Utama di Bagian Paling Atas Sampul -->
+            <div class="w-28 h-28 sm:w-32 sm:h-32 mx-auto mb-3 rounded-full overflow-hidden border-4 border-thomasBlue shadow-md bg-sky-100">
+                <img 
+                    src="WhatsApp Image 2026-11-29 at 13.03.38_2.jpg" 
+                    alt="Foto Naufal Maulana" 
+                    onerror="this.src='https://placehold.co/400x400/0078D7/FFFFFF?text=Naufal'"
+                    class="w-full h-full object-cover object-top"
+                >
+            </div>
+
+            <p class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-thomasRed mb-1" id="cover-event-type">
+                Syukuran Khitanan
+            </p>
+            <h1 class="font-display text-3xl sm:text-4xl font-bold text-thomasDarkBlue mb-2" id="cover-child-name">
+                Petualangan Naufal!
+            </h1>
+
+            <!-- Ilustrasi SVG Kereta Lokomotif Biru Kustom Bergaya Thomas -->
+            <div class="my-4 flex justify-center">
+                <div class="relative w-64 sm:w-72 animate-chug">
+                    <!-- Asap Cerobong Animasi -->
+                    <div class="absolute -top-6 left-14 w-6 h-6 bg-white rounded-full opacity-80 animate-puff"></div>
+                    <div class="absolute -top-8 left-16 w-5 h-5 bg-slate-100 rounded-full opacity-70 animate-puff" style="animation-delay: 0.8s;"></div>
+                    
+                    <svg viewBox="0 0 320 200" class="w-full h-auto drop-shadow-md">
+                        <!-- Badan Kereta Utama (Biru Cerah) -->
+                        <rect x="75" y="65" width="145" height="75" rx="10" fill="#0078D7" stroke="#003B6F" stroke-width="4"/>
+                        <!-- Garis Merah Khas di Badan -->
+                        <rect x="75" y="95" width="145" height="10" fill="#E31E24"/>
+                        <rect x="77" y="94" width="141" height="2" fill="#FFD100"/>
+                        <rect x="77" y="105" width="141" height="2" fill="#FFD100"/>
+
+                        <!-- Kabin Masinis (Belakang) -->
+                        <rect x="165" y="30" width="65" height="110" rx="8" fill="#0078D7" stroke="#003B6F" stroke-width="4"/>
+                        <!-- Atap Kabin Hitam -->
+                        <path d="M158,32 Q197,15 237,32 Z" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+                        <!-- Jendela Kabin -->
+                        <rect x="178" y="45" width="38" height="32" rx="6" fill="#E0F4FF" stroke="#FFD100" stroke-width="3"/>
+                        <!-- Angka 1 Kuning di Samping Kabin -->
+                        <circle cx="197" cy="108" r="18" fill="#FFD100" stroke="#E31E24" stroke-width="3"/>
+                        <text x="197" y="116" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="bold" font-size="22" fill="#E31E24">1</text>
+
+                        <!-- Cerobong Asap -->
+                        <path d="M88,65 L84,32 L106,32 L102,65 Z" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+                        <rect x="81" y="28" width="28" height="6" rx="3" fill="#334155"/>
+
+                        <!-- Kubah Uap Biru -->
+                        <path d="M125,65 A16,16 0 0,1 157,65 Z" fill="#0078D7" stroke="#003B6F" stroke-width="3"/>
+
+                        <!-- Wajah Ceria Lokomotif di Depan -->
+                        <circle cx="68" cy="102" r="34" fill="#CBD5E1" stroke="#334155" stroke-width="4"/>
+                        <!-- Alis & Mata Ceria -->
+                        <path d="M50,86 Q57,80 64,86" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                        <path d="M72,86 Q79,80 86,86" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+                        <circle cx="57" cy="94" r="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                        <circle cx="58" cy="94" r="2.5" fill="#0F172A"/>
+                        <circle cx="79" cy="94" r="5" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>
+                        <circle cx="80" cy="94" r="2.5" fill="#0F172A"/>
+                        <!-- Hidung Bulat -->
+                        <circle cx="68" cy="104" r="4.5" fill="#94A3B8"/>
+                        <!-- Pipi Merona -->
+                        <circle cx="49" cy="107" r="4" fill="#FDA4AF" opacity="0.8"/>
+                        <circle cx="87" cy="107" r="4" fill="#FDA4AF" opacity="0.8"/>
+                        <!-- Senyum Lebar Ramah -->
+                        <path d="M54,113 Q68,127 82,113" fill="none" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+
+                        <!-- Bumper Depan Merah -->
+                        <rect x="35" y="136" width="210" height="14" rx="5" fill="#E31E24" stroke="#7F1D1D" stroke-width="3"/>
+                        <rect x="26" y="138" width="10" height="10" rx="2" fill="#334155"/>
+                        <rect x="244" y="138" width="10" height="10" rx="2" fill="#334155"/>
+
+                        <!-- 3 Roda Biru Besar dengan Jari-Jari -->
+                        <g>
+                            <circle cx="85" cy="162" r="22" fill="#0078D7" stroke="#1E293B" stroke-width="4"/>
+                            <circle cx="85" cy="162" r="8" fill="#E31E24"/>
+                            <circle cx="145" cy="162" r="22" fill="#0078D7" stroke="#1E293B" stroke-width="4"/>
+                            <circle cx="145" cy="162" r="8" fill="#E31E24"/>
+                            <circle cx="205" cy="162" r="22" fill="#0078D7" stroke="#1E293B" stroke-width="4"/>
+                            <circle cx="205" cy="162" r="8" fill="#E31E24"/>
+                            <!-- Batang Penggerak Roda -->
+                            <rect x="80" y="159" width="130" height="6" rx="3" fill="#E2E8F0" stroke="#475569" stroke-width="2"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Kotak Nama Tamu Undangan (Bisa lewat URL ?to=Nama+Tamu) -->
+            <div class="bg-sky-50 border-2 border-dashed border-thomasBlue rounded-2xl p-3 mb-5">
+                <p class="text-xs text-slate-500 font-semibold">Kepada Yth. Bapak/Ibu/Saudara/i & Adik-adik:</p>
+                <p id="guest-name-display" class="font-display text-lg sm:text-xl font-bold text-thomasDarkBlue mt-0.5 min-h-[1.75rem] border-b border-dotted border-slate-300 mx-4">
+                </p>
+            </div>
+
+            <!-- Tombol Buka Undangan + Efek Peluit Kereta -->
+            <button id="open-invitation-btn" class="w-full py-3.5 px-6 rounded-2xl bg-thomasRed hover:bg-red-600 text-white font-display font-bold text-lg tracking-wide flex items-center justify-center gap-2 thomas-btn cursor-pointer">
+                <span>🚂</span>
+                <span>Buka Undangan & Bunyikan Peluit!</span>
+            </button>
+        </div>
+
+        <!-- Rel Kereta di Bagian Bawah Sampul -->
+        <div class="w-full max-w-2xl h-6 railroad-track animate-track-move mt-4 rounded"></div>
+    </div>
+
+    <!-- =====================================================================
+         TOMBOL AUDIO & PELUIT KERETA MELAYANG (FLOATING CONTROLS)
+    ====================================================================== -->
+    <div id="floating-controls" class="fixed bottom-20 right-4 z-40 flex flex-col gap-2.5 hidden">
+        <!-- Tombol Peluit Kereta "Tut-Tuut!" -->
+        <button id="whistle-btn" title="Bunyikan Peluit Kereta" class="w-12 h-12 rounded-full bg-thomasYellow border-4 border-thomasRed text-thomasRed shadow-lg flex items-center justify-center hover:scale-110 transition-transform cursor-pointer">
+            <span class="text-xl">📣</span>
+        </button>
+        <!-- Tombol Musik Latar Play/Pause -->
+        <button id="music-toggle-btn" title="Putar / Hentikan Musik Ceria" class="w-12 h-12 rounded-full bg-thomasBlue border-4 border-white text-white shadow-lg flex items-center justify-center hover:scale-110 transition-transform cursor-pointer">
+            <span id="music-icon" class="text-xl">🎵</span>
+        </button>
+    </div>
+
+    <!-- =====================================================================
+         NAVIGASI BAWAH MOBILE-FIRST (STICKY BOTTOM BAR)
+    ====================================================================== -->
+    <nav id="bottom-nav" class="fixed bottom-0 inset-x-0 z-40 bg-thomasDarkBlue/95 backdrop-blur-md border-t-4 border-thomasYellow text-white py-2 px-2 hidden">
+        <div class="max-w-lg mx-auto flex justify-around items-center text-xs font-bold">
+            <a href="#hero-section" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl hover:bg-white/10 transition">
+                <span class="text-lg">🚂</span>
+                <span>Beranda</span>
+            </a>
+            <a href="#event-section" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl hover:bg-white/10 transition">
+                <span class="text-lg">📅</span>
+                <span>Acara</span>
+            </a>
+            <a href="#gallery-section" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl hover:bg-white/10 transition">
+                <span class="text-lg">📸</span>
+                <span>Galeri</span>
+            </a>
+            <a href="#rsvp-section" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl hover:bg-white/10 transition">
+                <span class="text-lg">🎟️</span>
+                <span>RSVP</span>
+            </a>
+            <a href="#wishes-section" class="flex flex-col items-center gap-0.5 px-2 py-1 rounded-xl hover:bg-white/10 transition">
+                <span class="text-lg">💌</span>
+                <span>Ucapan</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- =====================================================================
+         KONTEN UTAMA UNDANGAN DIGITAL
+    ====================================================================== -->
+    <main id="main-content" class="hidden pb-24">
+
+        <!-- BAGIAN 1: HERO / PEMBUKA STASIUN SODOR -->
+        <section id="hero-section" class="relative bg-gradient-to-b from-thomasBlue via-sky-400 to-thomasSky pt-8 pb-12 px-4 overflow-hidden">
+            <!-- Dekorasi Bendera Segitiga (Bunting Flags) -->
+            <div class="w-full max-w-3xl mx-auto flex justify-between mb-4 px-2">
+                <div class="w-6 h-7 bg-thomasRed [clip-path:polygon(0_0,100%_0,50%_100%)]"></div>
+                <div class="w-6 h-7 bg-thomasYellow [clip-path:polygon(0_0,100%_0,50%_100%)]"></div>
+                <div class="w-6 h-7 bg-white [clip-path:polygon(0_0,100%_0,50%_100%)]"></div>
+                <div class="w-6 h-7 bg-thomasRed [clip-path:polygon(0_0,100%_0,50%_100%)]"></div>
+                <div class="w-6 h-7 bg-thomasYellow [clip-path:polygon(0_0,100%_0,50%_100%)]"></div>
+                <div class="w-6 h-7 bg-white [clip-path:polygon(0_0,100%_0,50%_100%)]"></div>
+                <div class="w-6 h-7 bg-thomasRed [clip-path:polygon(0_0,100%_0,50%_100%)]"></div>
+                <div class="w-6 h-7 bg-thomasYellow [clip-path:polygon(0_0,100%_0,50%_100%)]"></div>
+            </div>
+
+            <div class="max-w-xl mx-auto text-center relative z-10">
+                <span class="inline-block bg-thomasYellow text-thomasDarkBlue font-display font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full border-2 border-thomasDarkBlue shadow mb-3">
+                    ✨ TIKET PERJALANAN SPESIAL ✨
+                </span>
+
+                <h2 class="font-display text-white text-xl sm:text-2xl font-semibold drop-shadow" id="hero-event-subtitle">
+                    Syukuran Khitanan
+                </h2>
+
+                <!-- Foto Profil Anak dalam Bingkai Roda Kereta Emas -->
+                <div class="relative w-44 h-44 sm:w-52 sm:h-52 mx-auto my-5">
+                    <div class="absolute inset-0 rounded-full border-8 border-dashed border-thomasYellow animate-spin-slow"></div>
+                    <div class="w-full h-full rounded-full overflow-hidden border-4 border-white shadow-xl bg-sky-200 flex items-center justify-center">
+                        <img 
+                            src="WhatsApp Image 2026-11-29 at 13.03.38_2.jpg" 
+                            alt="Foto Naufal Maulana" 
+                            onerror="this.src='https://placehold.co/400x400/0078D7/FFFFFF?text=Foto+Adik+Naufal'"
+                            class="w-full h-full object-cover object-top"
+                        >
+                    </div>
+                    <!-- Medali Nomor 1 -->
+                    <div class="absolute -bottom-2 -right-2 w-14 h-14 rounded-full bg-thomasRed border-4 border-thomasYellow flex items-center justify-center shadow-lg">
+                        <span class="font-display font-bold text-2xl text-thomasYellow">#1</span>
+                    </div>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-5xl font-bold text-thomasDarkBlue drop-shadow-sm mb-2" id="hero-child-fullname">
+                    Naufal Maulana
+                </h1>
+                <p class="text-slate-700 font-bold text-sm sm:text-base mb-1">
+                    Putra dari:
+                </p>
+                <p class="font-display text-lg sm:text-xl font-semibold text-thomasRed" id="hero-parents-name">
+                    Bpk. Imam Maulana, S.T, S.Pd.I & Ibu Rabiatul Adawiyah
+                </p>
+
+                <!-- Salam Pembuka -->
+                <div class="mt-6 bg-white/90 rounded-3xl p-5 sm:p-6 thomas-card text-slate-700 text-sm sm:text-base leading-relaxed">
+                    <p class="font-bold text-thomasDarkBlue mb-2">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+                    <p>
+                        Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i beserta adik-adik tersayang untuk hadir dan memberikan doa restu pada acara syukuran khitanan putra kami.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Rel Kereta Pembatas -->
+            <div class="max-w-2xl mx-auto h-6 railroad-track animate-track-move mt-8 rounded"></div>
+        </section>
+
+        <!-- BAGIAN 2: COUNTDOWN TIMER & DETAIL WAKTU/LOKASI -->
+        <section id="event-section" class="py-10 px-4 max-w-xl mx-auto">
+            <!-- Kartu Countdown Timer -->
+            <div class="bg-thomasRed rounded-3xl p-6 text-white text-center thomas-card-red mb-8">
+                <h3 class="font-display text-xl sm:text-2xl font-bold mb-1 flex items-center justify-center gap-2">
+                    <span>⏱️</span> Menuju Kereta Berangkat!
+                </h3>
+                <p class="text-red-100 text-xs sm:text-sm mb-4">Hitung mundur menuju hari bahagia khitanan</p>
+
+                <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                    <div class="bg-white text-thomasDarkBlue rounded-2xl p-2.5 sm:p-3 border-2 border-thomasYellow">
+                        <span id="cd-days" class="block font-display text-2xl sm:text-3xl font-bold">00</span>
+                        <span class="text-xs font-extrabold uppercase text-slate-500">Hari</span>
+                    </div>
+                    <div class="bg-white text-thomasDarkBlue rounded-2xl p-2.5 sm:p-3 border-2 border-thomasYellow">
+                        <span id="cd-hours" class="block font-display text-2xl sm:text-3xl font-bold">00</span>
+                        <span class="text-xs font-extrabold uppercase text-slate-500">Jam</span>
+                    </div>
+                    <div class="bg-white text-thomasDarkBlue rounded-2xl p-2.5 sm:p-3 border-2 border-thomasYellow">
+                        <span id="cd-minutes" class="block font-display text-2xl sm:text-3xl font-bold">00</span>
+                        <span class="text-xs font-extrabold uppercase text-slate-500">Menit</span>
+                    </div>
+                    <div class="bg-white text-thomasDarkBlue rounded-2xl p-2.5 sm:p-3 border-2 border-thomasYellow">
+                        <span id="cd-seconds" class="block font-display text-2xl sm:text-3xl font-bold text-thomasRed">00</span>
+                        <span class="text-xs font-extrabold uppercase text-slate-500">Detik</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Jadwal & Lokasi Stasiun Acara -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 thomas-card text-center relative overflow-hidden">
+                <!-- Pita Atas -->
+                <div class="inline-block bg-thomasBlue text-white font-display font-bold px-5 py-1.5 rounded-full text-sm mb-4">
+                    🚉 STASIUN TUJUAN ACARA
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Hari & Tanggal -->
+                    <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200">
+                        <div class="text-3xl mb-1">🗓️</div>
+                        <h4 class="font-display font-bold text-lg text-thomasDarkBlue">Hari & Tanggal</h4>
+                        <p id="event-date-text" class="font-bold text-slate-700 text-base sm:text-lg">Ahad, 06 Desember 2026 / 25 Jumadil Akhir 1448 H</p>
+                    </div>
+
+                    <!-- Waktu -->
+                    <div class="bg-amber-50 rounded-2xl p-4 border-2 border-amber-200">
+                        <div class="text-3xl mb-1">⏰</div>
+                        <h4 class="font-display font-bold text-lg text-amber-800">Waktu Keberangkatan</h4>
+                        <p id="event-time-text" class="font-bold text-slate-700 text-base sm:text-lg">Pukul 09.00 WIB - Selesai</p>
+                    </div>
+
+                    <!-- Lokasi -->
+                    <div class="bg-emerald-50 rounded-2xl p-4 border-2 border-emerald-200">
+                        <div class="text-3xl mb-1">📍</div>
+                        <h4 class="font-display font-bold text-lg text-emerald-800">Lokasi Acara</h4>
+                        <p id="event-venue-name" class="font-extrabold text-slate-800 text-base sm:text-lg">Stasiun Naufal</p>
+                        <p id="event-venue-address" class="text-sm text-slate-600 mt-1">Dusun Sukajaya RT.003/RW.003, Desa Pusakajaya Utara, Kec. Cilebar, Kab. Karawang</p>
+                    </div>
+                </div>
+
+                <!-- Tombol Aksi Lokasi & Kalender -->
+                <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                    <a id="maps-link-btn" href="https://maps.app.goo.gl/saez1Kb18b8fuqzP7" target="_blank" rel="noopener noreferrer" class="flex-1 py-3.5 px-5 rounded-2xl bg-thomasBlue hover:bg-thomasDarkBlue text-white font-display font-bold text-base flex items-center justify-center gap-2 thomas-btn">
+                        <span>🗺️</span>
+                        <span>Buka Google Maps</span>
+                    </a>
+                    <button id="save-calendar-btn" class="flex-1 py-3.5 px-5 rounded-2xl bg-thomasYellow hover:bg-amber-400 text-thomasDarkBlue font-display font-bold text-base flex items-center justify-center gap-2 thomas-btn cursor-pointer">
+                        <span>🔔</span>
+                        <span>Simpan Pengingat</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 3: GALERI MOMEN CERIA -->
+        <section id="gallery-section" class="py-8 px-4 max-w-xl mx-auto">
+            <div class="text-center mb-6">
+                <span class="inline-block bg-thomasRed text-white font-display font-bold text-xs px-3.5 py-1 rounded-full mb-2">
+                    ALBUM PERJALANAN
+                </span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-thomasDarkBlue">
+                    📸 Galeri Ceria Naufal
+                </h3>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+                <!-- Foto 1 (Kaos Thomas Biru) -->
+                <div class="bg-white p-2.5 rounded-3xl border-4 border-thomasBlue shadow-md transform -rotate-1 hover:rotate-0 transition">
+                    <img src="WhatsApp Image 2026-11-29 at 13.03.37 (1).jpeg" alt="Naufal Kaos Thomas" onerror="this.src='https://placehold.co/400x400/54B4FF/FFFFFF?text=Naufal+1'" class="w-full h-44 sm:h-52 object-cover object-top rounded-2xl">
+                    <p class="text-center font-display font-semibold text-xs sm:text-sm text-thomasDarkBlue mt-2">Masinis Thomas Cilik 🚂</p>
+                </div>
+                <!-- Foto 2 (Setelan Jas Kacamata Hitam) -->
+                <div class="bg-white p-2.5 rounded-3xl border-4 border-thomasRed shadow-md transform rotate-1 hover:rotate-0 transition">
+                    <img src="WhatsApp Image 2026-11-29 at 13.03.38 (2).jpeg" alt="Naufal Jas Keren" onerror="this.src='https://placehold.co/400x400/E31E24/FFFFFF?text=Naufal+2'" class="w-full h-44 sm:h-52 object-cover object-top rounded-2xl">
+                    <p class="text-center font-display font-semibold text-xs sm:text-sm text-thomasRed mt-2">Ganteng & Keren 😎</p>
+                </div>
+                <!-- Foto 3 (Bersama Kakak) -->
+                <div class="bg-white p-2.5 rounded-3xl border-4 border-thomasYellow shadow-md transform rotate-1 hover:rotate-0 transition">
+                    <img src="WhatsApp Image 2026-11-29 at 13.03.37 (2).jpeg" alt="Naufal dan Kakak Studio" onerror="this.src='https://placehold.co/400x400/FFD100/004E8C?text=Naufal+3'" class="w-full h-44 sm:h-52 object-cover object-top rounded-2xl">
+                    <p class="text-center font-display font-semibold text-xs sm:text-sm text-amber-700 mt-2">Kompak Bersama Kakak ✌️</p>
+                </div>
+                <!-- Foto 4 (Kostum Samurai Merah Putih) -->
+                <div class="bg-white p-2.5 rounded-3xl border-4 border-thomasGrass shadow-md transform -rotate-1 hover:rotate-0 transition">
+                    <img src="WhatsApp Image 2026-11-29 at 13.03.38.jpg" alt="Naufal Kostum Merah Putih" onerror="this.src='https://placehold.co/400x400/38B000/FFFFFF?text=Naufal+4'" class="w-full h-44 sm:h-52 object-cover object-top rounded-2xl">
+                    <p class="text-center font-display font-semibold text-xs sm:text-sm text-emerald-700 mt-2">Anak Sholeh & Pemberani 🥋</p>
+                </div>
+                <!-- Foto 5 (Selfie Bersama) -->
+                <div class="bg-white p-2.5 rounded-3xl border-4 border-thomasBlue shadow-md transform -rotate-1 hover:rotate-0 transition">
+                    <img src="WhatsApp Image 2026-11-29 at 13.03.38 (1).jpeg" alt="Naufal Selfie Bersama" onerror="this.src='https://placehold.co/400x400/54B4FF/FFFFFF?text=Naufal+5'" class="w-full h-44 sm:h-52 object-cover rounded-2xl">
+                    <p class="text-center font-display font-semibold text-xs sm:text-sm text-thomasDarkBlue mt-2">Senyum Manis Ceria ❤️</p>
+                </div>
+                <!-- Foto 6 (Ekspresi Lucu) -->
+                <div class="bg-white p-2.5 rounded-3xl border-4 border-thomasRed shadow-md transform rotate-1 hover:rotate-0 transition">
+                    <img src="WhatsApp Image 2026-11-29 at 13.03.37.jpeg" alt="Kolase Ekspresi Naufal" onerror="this.src='https://placehold.co/400x400/E31E24/FFFFFF?text=Naufal+6'" class="w-full h-44 sm:h-52 object-cover object-top rounded-2xl">
+                    <p class="text-center font-display font-semibold text-xs sm:text-sm text-thomasRed mt-2">Ekspresi Lucu Naufal 🌟</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 4: KONFIRMASI KEHADIRAN (RSVP INTERAKTIF) -->
+        <section id="rsvp-section" class="py-8 px-4 max-w-xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 thomas-card">
+                <div class="text-center mb-6">
+                    <span class="inline-block bg-thomasYellow text-thomasDarkBlue font-display font-bold text-xs px-3.5 py-1 rounded-full border border-thomasDarkBlue mb-2">
+                        TIKET PENUMPANG
+                    </span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-thomasDarkBlue">
+                        🎟️ Konfirmasi Kehadiran (RSVP)
+                    </h3>
+                    <p class="text-sm text-slate-600 mt-1">Pesan kursi kereta Anda agar kami dapat menyiapkan jamuan terbaik!</p>
+                </div>
+
+                <form id="rsvp-form" class="space-y-4">
+                    <div>
+                        <label class="block font-bold text-sm text-thomasDarkBlue mb-1">Nama Lengkap / Keluarga</label>
+                        <input type="text" id="rsvp-name" required placeholder="Contoh: Keluarga Budi Santoso" class="w-full px-4 py-3 rounded-2xl border-2 border-sky-200 focus:border-thomasBlue focus:outline-none bg-sky-50/50 font-semibold">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block font-bold text-sm text-thomasDarkBlue mb-1">Status Kehadiran</label>
+                            <select id="rsvp-status" class="w-full px-4 py-3 rounded-2xl border-2 border-sky-200 focus:border-thomasBlue focus:outline-none bg-sky-50/50 font-semibold">
+                                <option value="Hadir">🚂 Pasti Hadir!</option>
+                                <option value="Ragu">🤔 InsyaAllah Usahakan</option>
+                                <option value="Tidak Hadir">🙏 Maaf Berhalangan</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-sm text-thomasDarkBlue mb-1">Jumlah Penumpang (Orang)</label>
+                            <select id="rsvp-guests" class="w-full px-4 py-3 rounded-2xl border-2 border-sky-200 focus:border-thomasBlue focus:outline-none bg-sky-50/50 font-semibold">
+                                <option value="1 Orang">1 Orang</option>
+                                <option value="2 Orang" selected>2 Orang</option>
+                                <option value="3 Orang">3 Orang (Keluarga)</option>
+                                <option value="4 Orang">4 Orang (Keluarga)</option>
+                                <option value="5+ Orang">5+ Orang (Rombongan)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-6 rounded-2xl bg-thomasBlue hover:bg-thomasDarkBlue text-white font-display font-bold text-lg flex items-center justify-center gap-2 thomas-btn cursor-pointer">
+                        <span>🎫</span>
+                        <span>Konfirmasi Tiket Kehadiran</span>
+                    </button>
+                </form>
+
+                <!-- Kartu Tiket Bukti RSVP (Muncul setelah submit) -->
+                <div id="rsvp-ticket-result" class="hidden mt-6 bg-gradient-to-r from-thomasYellow to-amber-300 rounded-2xl p-4 border-4 border-dashed border-thomasRed text-thomasDarkBlue">
+                    <div class="flex justify-between items-center border-b-2 border-thomasRed/30 pb-2 mb-2">
+                        <span class="font-display font-bold text-sm">SODOR EXPRESS TICKET</span>
+                        <span class="bg-thomasRed text-white text-xs font-bold px-2.5 py-0.5 rounded-full">TERKONFIRMASI</span>
+                    </div>
+                    <p class="font-bold text-base" id="ticket-holder-name">-</p>
+                    <p class="text-sm font-semibold" id="ticket-holder-detail">-</p>
+                    <button id="send-wa-rsvp-btn" class="mt-3 w-full py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 cursor-pointer">
+                        <span>💬</span> Kirim Juga via WhatsApp Tuan Rumah
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 5: KADO DIGITAL / AMPLOP ELEKTRONIK -->
+        <section class="py-4 px-4 max-w-xl mx-auto">
+            <div class="bg-gradient-to-br from-sky-600 to-thomasDarkBlue rounded-3xl p-6 text-white text-center border-4 border-thomasYellow shadow-xl">
+                <h3 class="font-display text-xl sm:text-2xl font-bold mb-1">🎁 Tanda Kasih & Kado Digital</h3>
+                <p class="text-sky-100 text-xs sm:text-sm mb-4">
+                    Doa restu Bapak/Ibu adalah hadiah terindah bagi kami. Namun jika ingin mengirimkan tanda kasih untuk Naufal, dapat melalui rekening berikut:
+                </p>
+                <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-4 border border-white/30 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="text-center sm:text-left">
+                        <span class="text-xs uppercase tracking-wider text-thomasYellow font-bold">Transfer Bank</span>
+                        <p id="gift-account-text" class="font-display font-bold text-base sm:text-lg">BNI - 1761205325 a.n. Robiatul Adawiyah</p>
+                    </div>
+                    <button id="copy-account-btn" class="py-2.5 px-4 rounded-xl bg-thomasYellow text-thomasDarkBlue font-display font-bold text-sm hover:bg-amber-300 transition shrink-0 cursor-pointer">
+                        📋 Salin Nomor
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 6: BUKU TAMU & UCAPAN DOA INTERAKTIF -->
+        <section id="wishes-section" class="py-8 px-4 max-w-xl mx-auto">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 thomas-card">
+                <div class="text-center mb-6">
+                    <span class="inline-block bg-thomasBlue text-white font-display font-bold text-xs px-3.5 py-1 rounded-full mb-2">
+                        GERBONG DOA & HARAPAN
+                    </span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-thomasDarkBlue">
+                        💌 Ucapan & Doa untuk Naufal
+                    </h3>
+                </div>
+
+                <!-- Form Tambah Ucapan -->
+                <form id="wish-form" class="space-y-3 mb-6 bg-sky-50 p-4 rounded-2xl border-2 border-sky-200">
+                    <div>
+                        <input type="text" id="wish-sender" required placeholder="Nama Anda (Contoh: Om Andi & Tante Rina)" class="w-full px-4 py-2.5 rounded-xl border-2 border-sky-200 focus:border-thomasBlue focus:outline-none bg-white text-sm font-bold">
+                    </div>
+                    <div>
+                        <textarea id="wish-message" rows="3" required placeholder="Tulis doa dan ucapan khitanan untuk Naufal..." class="w-full px-4 py-2.5 rounded-xl border-2 border-sky-200 focus:border-thomasBlue focus:outline-none bg-white text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="w-full py-3 px-5 rounded-xl bg-thomasRed hover:bg-red-600 text-white font-display font-bold text-base flex items-center justify-center gap-2 thomas-btn cursor-pointer">
+                        <span>🚂</span>
+                        <span>Kirim Ucapan Doa</span>
+                    </button>
+                </form>
+
+                <!-- Daftar Ucapan Tamu -->
+                <div class="flex items-center justify-between mb-3">
+                    <h4 class="font-display font-bold text-thomasDarkBlue text-base">Daftar Ucapan Masuk</h4>
+                    <span id="wish-count-badge" class="bg-thomasYellow text-thomasDarkBlue text-xs font-extrabold px-2.5 py-1 rounded-full">3 Ucapan</span>
+                </div>
+
+                <div id="wishes-list" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                    <!-- Item ucapan akan dirender lewat JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 7: GENERATOR LINK UNDANGAN UNTUK GRUP WHATSAPP -->
+        <section id="share-section" class="py-6 px-4 max-w-xl mx-auto">
+            <div class="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-3xl p-6 text-white border-4 border-thomasYellow shadow-xl">
+                <div class="text-center mb-4">
+                    <span class="inline-block bg-thomasYellow text-thomasDarkBlue font-display font-bold text-xs px-3.5 py-1 rounded-full mb-2">
+                        KHUSUS TUAN RUMAH
+                    </span>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold">
+                        📲 Bagikan ke Grup WhatsApp
+                    </h3>
+                    <p class="text-emerald-100 text-xs sm:text-sm mt-1">
+                        Salin pesan undangan siap kirim di bawah ini untuk dibagikan ke grup WhatsApp keluarga, teman, atau kerabat.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-100 mb-1">Nama Grup / Tujuan Tamu (Opsional, kosongkan untuk grup umum):</label>
+                        <input type="text" id="share-target-name" placeholder="Contoh: Keluarga Besar / Rekan Kerja (atau kosongkan)" class="w-full px-4 py-2.5 rounded-xl text-slate-800 font-bold text-sm focus:outline-none border-2 border-thomasYellow">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-emerald-100 mb-1">Pratinjau Pesan WhatsApp:</label>
+                        <textarea id="wa-share-preview" rows="6" readonly class="w-full p-3 rounded-xl bg-white/95 text-slate-800 text-xs sm:text-sm font-medium focus:outline-none leading-relaxed"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                        <button id="copy-wa-message-btn" class="flex-1 py-3 px-4 rounded-xl bg-thomasYellow hover:bg-amber-300 text-thomasDarkBlue font-display font-bold text-sm flex items-center justify-center gap-2 thomas-btn cursor-pointer">
+                            <span>📋</span>
+                            <span>Salin Teks & Link</span>
+                        </button>
+                        <button id="direct-wa-share-btn" class="flex-1 py-3 px-4 rounded-xl bg-thomasDarkBlue hover:bg-sky-900 text-white font-display font-bold text-sm flex items-center justify-center gap-2 thomas-btn cursor-pointer">
+                            <span>💬</span>
+                            <span>Kirim ke WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="text-center px-4 pt-4 pb-8 max-w-xl mx-auto">
+            <div class="w-full h-5 railroad-track animate-track-move mb-4 rounded"></div>
+            <p class="font-display font-bold text-thomasDarkBlue text-base">
+                Terima Kasih Atas Kehadiran & Doa Restunya!
+            </p>
+            <p class="text-xs text-slate-600 mt-1">
+                Syukuran Khitanan Naufal Maulana • Tema Thomas & Friends Express 🚂
+            </p>
+        </footer>
+    </main>
+
+    <!-- =====================================================================
+         TOAST NOTIFICATION (PENGGANTI ALERT())
+    ====================================================================== -->
+    <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 bg-thomasDarkBlue text-white px-5 py-3 rounded-2xl border-2 border-thomasYellow shadow-2xl font-bold text-sm flex items-center gap-2 transition-all duration-300 opacity-0 pointer-events-none">
+        <span id="toast-icon">🚂</span>
+        <span id="toast-text">Pesan notifikasi</span>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT LOGIKA INTERAKTIF, AUDIO TONE.JS, COUNTDOWN & STORAGE
+    ====================================================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 1. Inisialisasi Teks dari INVITATION_CONFIG
+            document.getElementById('cover-event-type').textContent = INVITATION_CONFIG.jenisAcara;
+            document.getElementById('cover-child-name').textContent = `Petualangan ${INVITATION_CONFIG.namaPanggilanAnak}!`;
+            document.getElementById('hero-event-subtitle').textContent = INVITATION_CONFIG.jenisAcara;
+            document.getElementById('hero-child-fullname').textContent = INVITATION_CONFIG.namaLengkapAnak;
+            document.getElementById('hero-parents-name').textContent = INVITATION_CONFIG.namaOrangTua;
+            document.getElementById('event-date-text').textContent = INVITATION_CONFIG.hariTanggalTeks;
+            document.getElementById('event-time-text').textContent = INVITATION_CONFIG.waktuTeks;
+            document.getElementById('event-venue-name').textContent = INVITATION_CONFIG.namaTempat;
+            document.getElementById('event-venue-address').textContent = INVITATION_CONFIG.alamatLengkap;
+            document.getElementById('maps-link-btn').href = INVITATION_CONFIG.googleMapsUrl;
+            document.getElementById('gift-account-text').textContent = INVITATION_CONFIG.nomorRekeningHadiah;
+
+            // Cek parameter URL ?to=Nama+Tamu agar undangan bisa dipersonalisasi
+            const urlParams = new URLSearchParams(window.location.search);
+            const guestParam = urlParams.get('to');
+            if (guestParam && guestParam.trim() !== '') {
+                document.getElementById('guest-name-display').textContent = guestParam.trim();
+                document.getElementById('rsvp-name').value = guestParam.trim();
+                document.getElementById('wish-sender').value = guestParam.trim();
+            }
+
+            // 2. Sistem Notifikasi Toast Kustom (Tanpa alert())
+            let toastTimeout;
+            function showToast(message, icon = '🚂') {
+                const toast = document.getElementById('toast-notification');
+                document.getElementById('toast-text').textContent = message;
+                document.getElementById('toast-icon').textContent = icon;
+                toast.classList.remove('opacity-0', 'pointer-events-none');
+                toast.classList.add('opacity-100');
+
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toast.classList.remove('opacity-100');
+                    toast.classList.add('opacity-0', 'pointer-events-none');
+                }, 3200);
+            }
+
+            // 3. Efek Suara Peluit Kereta & Melodi Ceria menggunakan Tone.js
+            let isMusicPlaying = false;
+            let melodyLoop = null;
+
+            async function playTrainWhistle() {
+                try {
+                    await Tone.start();
+                    // Membuat harmoni peluit uap kereta (2 nada mayor bersamaan)
+                    const whistleSynth = new Tone.PolySynth(Tone.Synth, {
+                        oscillator: { type: 'triangle' },
+                        envelope: { attack: 0.08, decay: 0.2, sustain: 0.6, release: 0.4 }
+                    }).toDestination();
+                    whistleSynth.volume.value = -8;
+
+                    const now = Tone.now();
+                    // "Tuut..." pendek
+                    whistleSynth.triggerAttackRelease(['G4', 'B4', 'D5'], 0.28, now);
+                    // "Tuuuuuut!" panjang
+                    whistleSynth.triggerAttackRelease(['G4', 'B4', 'D5'], 0.65, now + 0.36);
+                } catch (err) {
+                    console.warn('Audio belum aktif:', err);
+                }
+            }
+
+            async function toggleBackgroundMusic() {
+                try {
+                    await Tone.start();
+                    const musicIcon = document.getElementById('music-icon');
+
+                    if (!isMusicPlaying) {
+                        if (!melodyLoop) {
+                            const synth = new Tone.Synth({
+                                oscillator: { type: 'sine' },
+                                envelope: { attack: 0.05, decay: 0.2, sustain: 0.2, release: 0.4 }
+                            }).toDestination();
+                            synth.volume.value = -14;
+
+                            // Melodi ceria bergaya tema kereta anak-anak
+                            const notes = [
+                                'G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'D5', null,
+                                'C5', 'A4', 'D5', 'B4', 'G4', null, null, null,
+                                'E4', 'G4', 'C5', 'B4', 'A4', 'G4', 'A4', 'B4',
+                                'C5', null, 'G4', null, 'C5', null, null, null
+                            ];
+                            let step = 0;
+                            melodyLoop = new Tone.Loop((time) => {
+                                const note = notes[step % notes.length];
+                                if (note) {
+                                    synth.triggerAttackRelease(note, '8n', time);
+                                }
+                                step++;
+                            }, '8n');
+                        }
+                        Tone.Transport.bpm.value = 128;
+                        melodyLoop.start(0);
+                        Tone.Transport.start();
+                        isMusicPlaying = true;
+                        musicIcon.textContent = '🔊';
+                        showToast('Musik latar ceria diputar!', '🎵');
+                    } else {
+                        Tone.Transport.pause();
+                        isMusicPlaying = false;
+                        musicIcon.textContent = '🔇';
+                        showToast('Musik latar dijeda', '🔇');
+                    }
+                } catch (err) {
+                    console.warn('Gagal memutar musik:', err);
+                }
+            }
+
+            // 4. Tombol Buka Undangan
+            document.getElementById('open-invitation-btn').addEventListener('click', async () => {
+                const cover = document.getElementById('cover-screen');
+                const main = document.getElementById('main-content');
+                const nav = document.getElementById('bottom-nav');
+                const controls = document.getElementById('floating-controls');
+
+                // Bunyikan peluit kereta & mulai musik ceria
+                await playTrainWhistle();
+                toggleBackgroundMusic();
+
+                // Animasi tutup sampul
+                cover.classList.add('-translate-y-full', 'opacity-0', 'pointer-events-none');
+                main.classList.remove('hidden');
+                nav.classList.remove('hidden');
+                controls.classList.remove('hidden');
+
+                // Efek Confetti Warna-Warni Thomas (Biru, Merah, Kuning)
+                if (typeof confetti === 'function') {
+                    confetti({
+                        particleCount: 80,
+                        spread: 70,
+                        origin: { y: 0.6 },
+                        colors: ['#0078D7', '#E31E24', '#FFD100', '#38B000']
+                    });
+                }
+            });
+
+            document.getElementById('whistle-btn').addEventListener('click', () => {
+                playTrainWhistle();
+                showToast('Tuut-tuuut! Kereta Thomas berangkat!', '🚂');
+            });
+
+            document.getElementById('music-toggle-btn').addEventListener('click', toggleBackgroundMusic);
+
+            // 5. Countdown Timer Real-Time
+            function updateCountdown() {
+                const targetDate = new Date(INVITATION_CONFIG.tanggalAcaraISO).getTime();
+                const now = new Date().getTime();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    document.getElementById('cd-days').textContent = '00';
+                    document.getElementById('cd-hours').textContent = '00';
+                    document.getElementById('cd-minutes').textContent = '00';
+                    document.getElementById('cd-seconds').textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+
+            // 6. Tombol Simpan Pengingat Kalender (Google Calendar Link)
+            document.getElementById('save-calendar-btn').addEventListener('click', () => {
+                const startDate = INVITATION_CONFIG.tanggalAcaraISO.replace(/[-:]/g, '');
+                const title = encodeURIComponent(`${INVITATION_CONFIG.jenisAcara} - ${INVITATION_CONFIG.namaLengkapAnak}`);
+                const details = encodeURIComponent(`Acara syukuran khitanan putra dari ${INVITATION_CONFIG.namaOrangTua}.`);
+                const location = encodeURIComponent(`${INVITATION_CONFIG.namaTempat}, ${INVITATION_CONFIG.alamatLengkap}`);
+                const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startDate}/${startDate}&details=${details}&location=${location}`;
+                window.open(gcalUrl, '_blank');
+                showToast('Membuka Google Kalender...', '📅');
+            });
+
+            // 7. Salin Nomor Rekening (Menggunakan document.execCommand('copy') sesuai aturan iframe)
+            document.getElementById('copy-account-btn').addEventListener('click', () => {
+                const textToCopy = INVITATION_CONFIG.nomorRekeningHadiah;
+                const tempInput = document.createElement('textarea');
+                tempInput.value = textToCopy;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Nomor rekening berhasil disalin!', '✅');
+                } catch (err) {
+                    showToast('Gagal menyalin otomatis, silakan catat manual.', '⚠️');
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            // 8. Form RSVP Interaktif
+            let lastRsvpData = null;
+            document.getElementById('rsvp-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('rsvp-name').value.trim();
+                const status = document.getElementById('rsvp-status').value;
+                const guests = document.getElementById('rsvp-guests').value;
+
+                if (!name) return;
+
+                lastRsvpData = { name, status, guests };
+                document.getElementById('ticket-holder-name').textContent = `Penumpang: ${name}`;
+                document.getElementById('ticket-holder-detail').textContent = `Status: ${status} • Jumlah: ${guests}`;
+                document.getElementById('rsvp-ticket-result').classList.remove('hidden');
+
+                playTrainWhistle();
+                showToast('Tiket RSVP Anda berhasil dicetak!', '🎟️');
+
+                if (typeof confetti === 'function') {
+                    confetti({ particleCount: 50, spread: 60, origin: { y: 0.7 } });
+                }
+            });
+
+            document.getElementById('send-wa-rsvp-btn').addEventListener('click', () => {
+                if (!lastRsvpData) return;
+                const text = encodeURIComponent(
+                    `Halo Bapak/Ibu, saya *${lastRsvpData.name}* mengonfirmasi kehadiran pada acara *${INVITATION_CONFIG.jenisAcara} ${INVITATION_CONFIG.namaLengkapAnak}*.\n\nStatus: *${lastRsvpData.status}*\nJumlah Tamu: *${lastRsvpData.guests}*\n\nTerima kasih! 🚂`
+                );
+                window.open(`https://wa.me/${INVITATION_CONFIG.noWhatsAppKonfirmasi}?text=${text}`, '_blank');
+            });
+
+            // 9. Buku Tamu & Ucapan Doa (Disimpan di LocalStorage agar tetap ada saat refresh)
+            const STORAGE_KEY = 'thomas_invitation_wishes_naufal_v1';
+            const defaultWishes = [
+                {
+                    sender: 'Om Dimas & Tante Nisa',
+                    message: 'Selamat dikhitan ya adik Naufal Maulana! Semoga lekas pulih, menjadi anak yang sholeh, cerdas, pemberani, dan selalu ceria seperti kereta Thomas! 🚂💙',
+                    time: 'Baru saja'
+                },
+                {
+                    sender: 'Keluarga Besar Kakek Ahmad',
+                    message: 'Barakallah atas khitanannya cucu kesayangan Naufal. Sehat selalu dan tumbuh menjadi anak yang berbakti kepada ayah dan bunda.',
+                    time: '1 jam lalu'
+                },
+                {
+                    sender: 'Teman-Teman Sekolah Ceria',
+                    message: 'Hebat banget Naufal sudah berani dikhitan! Sampai ketemu di acara syukuran ya Naufal! Tuut-tuuut! 🎈🌟',
+                    time: '2 jam lalu'
+                }
+            ];
+
+            function getWishes() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    return saved ? JSON.parse(saved) : defaultWishes;
+                } catch (e) {
+                    return defaultWishes;
+                }
+            }
+
+            function renderWishes() {
+                const wishes = getWishes();
+                const listEl = document.getElementById('wishes-list');
+                const badgeEl = document.getElementById('wish-count-badge');
+
+                badgeEl.textContent = `${wishes.length} Ucapan`;
+                listEl.innerHTML = '';
+
+                wishes.forEach((item) => {
+                    const card = document.createElement('div');
+                    card.className = 'bg-sky-50/90 border-2 border-sky-200 rounded-2xl p-3.5 shadow-sm';
+                    card.innerHTML = `
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-display font-bold text-thomasDarkBlue text-sm flex items-center gap-1.5">
+                                <span>🚂</span> ${escapeHtml(item.sender)}
+                            </span>
+                            <span class="text-[11px] font-semibold text-slate-400">${escapeHtml(item.time)}</span>
+                        </div>
+                        <p class="text-slate-700 text-xs sm:text-sm leading-relaxed">${escapeHtml(item.message)}</p>
+                    `;
+                    listEl.appendChild(card);
+                });
+            }
+
+            function escapeHtml(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            document.getElementById('wish-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const senderInput = document.getElementById('wish-sender');
+                const messageInput = document.getElementById('wish-message');
+
+                const sender = senderInput.value.trim();
+                const message = messageInput.value.trim();
+                if (!sender || !message) return;
+
+                const wishes = getWishes();
+                wishes.unshift({
+                    sender,
+                    message,
+                    time: 'Baru saja'
+                });
+
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(wishes));
+                } catch (err) {
+                    console.warn('LocalStorage tidak tersedia:', err);
+                }
+
+                messageInput.value = '';
+                renderWishes();
+                showToast('Terima kasih! Ucapan doa untuk Naufal telah ditambahkan.', '💌');
+            });
+
+            renderWishes();
+
+            // 10. Generator Pesan & Link Undangan untuk Grup WhatsApp
+            const shareTargetInput = document.getElementById('share-target-name');
+            const waSharePreview = document.getElementById('wa-share-preview');
+
+            function updateWaSharePreview() {
+                const baseUrl = window.location.origin + window.location.pathname;
+                const targetName = shareTargetInput.value.trim();
+                const finalLink = targetName ? `${baseUrl}?to=${encodeURIComponent(targetName)}` : baseUrl;
+                const sapaan = targetName ? `Kepada Yth. *${targetName}*` : `Assalamu'alaikum Wr. Wb.\nKepada Yth. Bapak/Ibu/Saudara/i`;
+
+                waSharePreview.value = `${sapaan}\n\nTanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada acara:\n\n🚂 *${INVITATION_CONFIG.jenisAcara}*\n👦 *${INVITATION_CONFIG.namaLengkapAnak}*\n(Putra dari ${INVITATION_CONFIG.namaOrangTua})\n\n🗓️ Hari/Tgl: ${INVITATION_CONFIG.hariTanggalTeks}\n⏰ Waktu: ${INVITATION_CONFIG.waktuTeks}\n📍 Tempat: ${INVITATION_CONFIG.namaTempat}\n\nInfo lengkap & peta lokasi silakan buka undangan digital berikut:\n${finalLink}\n\nMerupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu. Terima kasih 🙏`;
+            }
+
+            updateWaSharePreview();
+            shareTargetInput.addEventListener('input', updateWaSharePreview);
+
+            document.getElementById('copy-wa-message-btn').addEventListener('click', () => {
+                waSharePreview.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Teks undangan & link berhasil disalin!', '✅');
+                } catch (err) {
+                    showToast('Gagal menyalin otomatis, silakan salin manual dari kotak teks.', '⚠️');
+                }
+            });
+
+            document.getElementById('direct-wa-share-btn').addEventListener('click', () => {
+                const encodedMessage = encodeURIComponent(waSharePreview.value);
+                window.open(`https://wa.me/?text=${encodedMessage}`, '_blank');
+            });
+        });
+    </script>
+</body>
+</html>
