@@ -38,6 +38,17 @@ p{font-size:16px;line-height:1.75;color:#6d5c4d}
 .countdown small{font:9px Arial,sans-serif;letter-spacing:.12em;color:var(--muted)}
 .note{font-size:14px;color:var(--muted)}
 .footer{font-size:13px;color:var(--muted);text-align:center;padding:24px}
+.rsvp-form{max-width:460px;margin:22px auto 0;text-align:left}
+.rsvp-form label{display:block;font:11px Arial,sans-serif;letter-spacing:.08em;color:var(--muted);margin:13px 0 6px}
+.rsvp-form input,.rsvp-form select,.rsvp-form textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:3px;background:#fffdfa;color:var(--ink);font:14px Arial,sans-serif}
+.rsvp-form textarea{min-height:95px;resize:vertical}
+.rsvp-form .rsvp{width:100%;margin-top:16px}
+.bank-card{max-width:460px;margin:20px auto 0;padding:22px;border:1px solid var(--line);background:#fffdfa;text-align:left}
+.bank-name{font:12px Arial,sans-serif;letter-spacing:.18em;color:var(--gold)}
+.account-number{font:26px Arial,sans-serif;letter-spacing:.06em;margin:12px 0;color:var(--ink);word-break:break-all}
+.account-owner{font:14px Arial,sans-serif;color:var(--muted)}
+.copy-btn{display:block;width:100%;margin-top:16px;padding:12px;border:1px solid var(--gold);background:var(--ink);color:#fffaf2;font:12px Arial,sans-serif;letter-spacing:.1em;cursor:pointer}
+
 .music{position:fixed;right:14px;bottom:14px;z-index:5;background:var(--paper);border:1px solid var(--line);color:var(--ink);padding:11px 14px;border-radius:30px;font:12px Arial,sans-serif;box-shadow:0 4px 18px #493b3020}
 .photo-placeholder{width:190px;height:245px;border:1px solid #d8c5ad;border-radius:8px;display:block;overflow:hidden;margin:18px auto;background:#f8f2e9;box-shadow:0 8px 22px rgba(80,60,40,.10)}
 .photo-placeholder img{width:100%;height:100%;object-fit:cover;border-radius:50%}
@@ -69,12 +80,12 @@ p{font-size:16px;line-height:1.75;color:#6d5c4d}
   <div class="kicker">Catat Tanggalnya</div><h2>Waktu & Tempat</h2>
   <div class="details">
    <div class="detail"><b>Hari & Tanggal</b><span>Minggu<br>6 Desember 2026</span></div>
-   <div class="detail"><b>Waktu</b><span>09.00 WIB<br>Durasi ± 1 jam</span></div>
+   <div class="detail"><b>Waktu</b><span>09.00 WIB<br>Sampai selesai</span></div>
   </div>
   <div class="rule"></div>
   <div class="kicker">Lokasi Acara</div>
-  <p class="address">Dusun Sukajaya RT 003 RW 003,<br>Desa Pusakajaya Utara,<br>Kecamatan Cilebar, Karawang</p>
-  <a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Dusun%20Sukajaya%20RT%20003%20RW%20003%20Desa%20Pusakajaya%20Utara%20Kecamatan%20Cilebar%20Karawang">Buka Google Maps</a>
+  <p class="address">Dusun Sukajaya, RT 003 / RW 003,<br>Desa Pusakajaya Utara,<br>Kecamatan Cilebar,<br>Kabupaten Karawang, Jawa Barat</p>
+  <a class="map-btn" target="_blank" rel="noopener" href="https://maps.app.goo.gl/BzZRxc4vokGV2P7LA">Buka Google Maps</a>
  </section>
  <section class="section">
   <div class="kicker">Menuju Hari Bahagia</div><h2>Hitung Mundur</h2>
@@ -87,9 +98,29 @@ p{font-size:16px;line-height:1.75;color:#6d5c4d}
   <p class="note" id="countdownNote">Sampai bertemu di hari bahagia.</p>
  </section>
  <section class="section">
-  <div class="kicker">Konfirmasi Kehadiran</div><h2>Sampai Jumpa!</h2>
-  <p>Mohon konfirmasi kehadiran melalui WhatsApp. Terima kasih atas perhatian dan kehadiran Anda.</p>
-  <a class="rsvp" id="rsvp" target="_blank" rel="noopener" href="#">Konfirmasi via WhatsApp</a>
+  <div class="kicker">Konfirmasi Kehadiran</div><h2>Tinggalkan Konfirmasi & Pesan</h2>
+  <p>Silakan isi nama, status kehadiran, dan pesan untuk keluarga Naufal. Konfirmasi akan dikirim melalui WhatsApp.</p>
+  <form class="rsvp-form" id="rsvpForm">
+   <label for="guestName">Nama</label>
+   <input id="guestName" name="guestName" required placeholder="Nama Anda">
+   <label for="attendance">Konfirmasi kehadiran</label>
+   <select id="attendance" name="attendance"><option>Hadir</option><option>Belum dapat memastikan</option><option>Berhalangan hadir</option></select>
+   <label for="guestCount">Jumlah tamu</label>
+   <select id="guestCount" name="guestCount"><option>1 orang</option><option selected>2 orang</option><option>3 orang</option><option>4 orang</option><option>5 orang atau lebih</option></select>
+   <label for="guestComment">Komentar / ucapan</label>
+   <textarea id="guestComment" name="guestComment" placeholder="Tuliskan ucapan atau pesan..."></textarea>
+   <button class="rsvp" type="submit">Kirim Konfirmasi via WhatsApp</button>
+  </form>
+ </section>
+ <section class="section">
+  <div class="kicker">Tanda Kasih</div><h2>Kirim Hadiah</h2>
+  <p>Bagi keluarga dan sahabat yang ingin mengirimkan tanda kasih, dapat melalui rekening berikut.</p>
+  <div class="bank-card">
+   <div class="bank-name">BANK BNI</div>
+   <div class="account-number" id="accountNumber">1761205325</div>
+   <div class="account-owner">a.n. Robiatul Adawiyah</div>
+   <button class="copy-btn" type="button" id="copyAccount">Salin Nomor Rekening</button>
+  </div>
  </section>
  <div class="footer">Dengan hangat,<br><strong>Keluarga Naufal Maulana</strong></div>
 </main>
@@ -105,8 +136,21 @@ function tick(){
  document.getElementById('days').textContent=d;document.getElementById('hours').textContent=pad(h);document.getElementById('minutes').textContent=pad(m);document.getElementById('seconds').textContent=pad(s);
 }
 tick();setInterval(tick,1000);
-const phone='628986255765';
-document.getElementById('rsvp').href='https://wa.me/'+phone+'?text='+encodeURIComponent('Halo, saya ingin konfirmasi kehadiran pada acara khitanan Naufal Maulana tanggal 6 Desember 2026.');
+const phone='62895619718765';
+document.getElementById('rsvpForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const name=document.getElementById('guestName').value.trim();
+ const attendance=document.getElementById('attendance').value;
+ const count=document.getElementById('guestCount').value;
+ const comment=document.getElementById('guestComment').value.trim() || '-';
+ const message='Halo, saya ingin konfirmasi acara khitanan Naufal Maulana.\\nNama: '+name+'\\nKehadiran: '+attendance+'\\nJumlah tamu: '+count+'\\nPesan: '+comment;
+ window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(message),'_blank');
+});
+document.getElementById('copyAccount').addEventListener('click',async function(){
+ const number=document.getElementById('accountNumber').textContent.trim();
+ try{await navigator.clipboard.writeText(number);this.textContent='Nomor rekening tersalin';}
+ catch(e){window.prompt('Salin nomor rekening berikut:',number);}
+});
 const music=document.getElementById('bgMusic'), btn=document.getElementById('musicBtn');
 btn.addEventListener('click',async()=>{try{if(music.paused){await music.play();btn.textContent='♫ Musik: Nyala';}else{music.pause();btn.textContent='♫ Musik: Mati';}}catch(e){alert('Tambahkan file musik.mp3 ke folder website terlebih dahulu.');}});
 </script>
