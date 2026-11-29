@@ -1,0 +1,19 @@
+UNDANGAN KHITANAN NAUFAL MAULANA
+
+Isi folder:
+- index.html: halaman undangan
+- foto-naufal.jpg: foto Naufal
+- music.mp3: musik Degung Sunda versi ukuran lebih kecil
+
+PUBLIKASI GRATIS DENGAN GITHUB PAGES:
+1. Buat repository baru bernama undangan-naufal dan pilih Public.
+2. Ekstrak ZIP ini di HP.
+3. Upload semua file di dalam folder (index.html, foto-naufal.jpg, music.mp3, PETUNJUK.txt) melalui Add file > Upload files.
+4. Klik Commit changes.
+5. Buka Settings > Pages.
+6. Pilih Deploy from a branch, branch main, folder /(root), lalu Save.
+7. Tunggu GitHub menerbitkan alamat website.
+
+Catatan: musik mulai diputar setelah pengunjung menekan tombol musik.
+Tanggal acara: Minggu, 6 Desember 2026 pukul 09.00 WIB.
+Periksa kembali pin Google Maps sebelum membagikan undangan.
